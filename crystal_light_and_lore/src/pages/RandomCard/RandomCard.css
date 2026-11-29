@@ -102,10 +102,11 @@
   gap: 0.75rem;
   border: none;
   color: #ffff;
+  margin-top: 5rem;
   padding: 1rem 2.5rem;
   border-radius: 9999px;
   font-size: 1rem;
-  font-size: 300;
+  font-weight: 300;
   letter-spacing: 0.025em;
   cursor: pointer;
   box-shadow:
@@ -116,6 +117,11 @@
     box-shadow 300ms ease,
     opacity 300ms ease;
 }
+
+.random__container--revealed .random-card__button {
+  margin-top: 1rem;
+}
+
 .random-card__button:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
@@ -129,6 +135,20 @@
 .random-card__button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.random-card__button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.before-card__revealed {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.fade-in {
+  animation: card-fade-in 350ms ease both;
 }
 
 .random-footer__text {
@@ -211,5 +231,17 @@
   50% {
     opacity: 0.5;
     transform: scale(0.8);
+  }
+}
+
+@keyframes card-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

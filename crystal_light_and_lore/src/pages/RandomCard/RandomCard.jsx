@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Sparkles, Heart } from "lucide-react";
+import TarotCardDisplay from "../../components/TarotCardDisplay/TarotCardDisplay";
 import BackToHome from "../../components/BackToHome/BackToHome";
 import "./RandomCard.css";
 
@@ -7,10 +9,16 @@ const randomDots = [...Array(7)].map((_, i) => (
 ));
 
 function RandomCard() {
+  const [showCard, setShowCard] = useState(false);
+
   return (
     <section className="random__page">
       <BackToHome />
-      <div className="random__container">
+      <div
+        className={`random__container ${
+          showCard ? "random__container--revealed" : ""
+        }`}
+      >
         <div className="random-icon__container">
           <Sparkles className="random__icon" strokeWidth={1} />
           <Heart className="random__icon" strokeWidth={1} />
@@ -25,15 +33,24 @@ function RandomCard() {
           "Trust the devine timing. The card you need will always find you."
         </p>
         <div
-          className="before-card__placeholder"
-          type="button"
-          // onClick={drawCard}
-          // disabled={isRevealing}
+          className={
+            showCard
+              ? "before-card__revealed fade-in"
+              : "before-card__placeholder"
+          }
         >
-          <Sparkles className="container__sparkle" strokeWidth={1} />
+          {showCard ? (
+            <TarotCardDisplay card />
+          ) : (
+            <Sparkles className="container__sparkle" strokeWidth={1} />
+          )}
         </div>
-        <p className="placeholder__text">Click below to reveal your guidance</p>
-        <button className="random-card__button">
+
+        <button
+          className="random-card__button"
+          type="button"
+          onClick={() => setShowCard(true)}
+        >
           <Sparkles className="button__sparkles" strokeWidth={1.5} />
           Draw Card
           <Sparkles className="button__sparkles" strokeWidth={1.5} />
