@@ -10,7 +10,17 @@ const randomDots = [...Array(7)].map((_, i) => (
 
 function RandomCard() {
   const [showCard, setShowCard] = useState(false);
+  const [isRevealing, setIsRevealing] = useState(false);
 
+  function handlClick() {
+    setShowCard(false);
+    setIsRevealing(true);
+
+    setTimeout(() => {
+      setShowCard(true);
+      setIsRevealing(false);
+    }, 2000);
+  }
   return (
     <section className="random__page">
       <BackToHome />
@@ -36,11 +46,22 @@ function RandomCard() {
           className={
             showCard
               ? "before-card__revealed fade-in"
-              : "before-card__placeholder"
+              : isRevealing
+                ? "revealing__container"
+                : "before-card__placeholder"
           }
         >
           {showCard ? (
             <TarotCardDisplay card />
+          ) : isRevealing ? (
+            <>
+              <div className="revealing__icons">
+                <Sparkles className="revealing__sparkle" strokeWidth={1} />
+                <Heart className="revealing__heart" strokeWidth={1} />
+                <Sparkles className="revealing__sparkle" strokeWidth={1} />
+              </div>
+              <p className="revealing__message">Channeling your message... </p>
+            </>
           ) : (
             <Sparkles className="container__sparkle" strokeWidth={1} />
           )}
@@ -49,7 +70,8 @@ function RandomCard() {
         <button
           className="random-card__button"
           type="button"
-          onClick={() => setShowCard(true)}
+          onClick={handlClick}
+          disabled={isRevealing}
         >
           <Sparkles className="button__sparkles" strokeWidth={1.5} />
           Draw Card
