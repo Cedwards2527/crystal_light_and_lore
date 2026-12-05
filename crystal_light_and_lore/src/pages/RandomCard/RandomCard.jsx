@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Sparkles, Heart } from "lucide-react";
+import { revealingMessages } from "../../components/RevealingMessage/RevealingMessage.jsx";
 import TarotCardDisplay from "../../components/TarotCardDisplay/TarotCardDisplay";
 import BackToHome from "../../components/BackToHome/BackToHome";
 import "./RandomCard.css";
@@ -11,15 +12,20 @@ const randomDots = [...Array(7)].map((_, i) => (
 function RandomCard() {
   const [showCard, setShowCard] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
+  const [revealingMessage, setRevealingMessage] = useState("");
 
   function handlClick() {
     setShowCard(false);
     setIsRevealing(true);
 
+    const randomMessage =
+      revealingMessages[Math.floor(Math.random() * revealingMessages.length)];
+    setRevealingMessage(randomMessage);
+
     setTimeout(() => {
       setShowCard(true);
       setIsRevealing(false);
-    }, 2000);
+    }, 1000);
   }
   return (
     <section className="random__page">
@@ -60,7 +66,7 @@ function RandomCard() {
                 <Heart className="revealing__heart" strokeWidth={1} />
                 <Sparkles className="revealing__sparkle" strokeWidth={1} />
               </div>
-              <p className="revealing__message">Channeling your message... </p>
+              <p className="revealing__message">{revealingMessage} </p>
             </>
           ) : (
             <Sparkles className="container__sparkle" strokeWidth={1} />
