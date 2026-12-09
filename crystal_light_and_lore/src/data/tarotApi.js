@@ -7,5 +7,7 @@ export const getCard = async () => {
     "https://tarostarot.com/tarot-card-data/tarot-cards.json"
   );
 
-  return await handleServerResponse(res);
+  const data = await handleServerResponse(res);
+  const { cards } = data;
+  return cards;
 };
