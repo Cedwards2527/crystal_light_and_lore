@@ -3,5 +3,9 @@ const handleServerResponse = (res) => {
 };
 
 export const getCard = async () => {
-  return await fetch("https://tarostarot.com/tarot-card-data/tarot-cards.json");
+  const res = await fetch(
+    "https://tarostarot.com/tarot-card-data/tarot-cards.json"
+  );
+
+  return await handleServerResponse(res);
 };
