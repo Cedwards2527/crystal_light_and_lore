@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Sparkles, Heart } from "lucide-react";
 import { revealingMessages } from "../../components/RevealingMessage/RevealingMessage.jsx";
+import { getCard } from "../../data/tarotApi.js";
 import TarotCardDisplay from "../../components/TarotCardDisplay/TarotCardDisplay";
 import BackToHome from "../../components/BackToHome/BackToHome";
 import "./RandomCard.css";
@@ -13,6 +14,7 @@ function RandomCard() {
   const [showCard, setShowCard] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
   const [revealingMessage, setRevealingMessage] = useState("");
+  const [cards, setCards] = useState([]);
 
   function handlClick() {
     setShowCard(false);
@@ -27,6 +29,15 @@ function RandomCard() {
       setIsRevealing(false);
     }, 1000);
   }
+
+  useEffect(() => {
+    const fetchCards = async () => {
+      const cardDeck = await getCard();
+      setCards(cardDeck);
+    };
+    fetchCards();
+  }, []);
+
   return (
     <section className="random__page">
       <BackToHome />
