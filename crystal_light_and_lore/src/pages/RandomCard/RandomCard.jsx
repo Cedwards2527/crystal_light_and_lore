@@ -16,8 +16,12 @@ function RandomCard() {
   const [revealingMessage, setRevealingMessage] = useState("");
   const [cards, setCards] = useState([]);
   const [selectedCard, setSelectedCard] = useState(null);
+  const [orientation, setOrientation] = useState(null);
 
-  function handlClick() {
+  function handleClick() {
+    if (cards.length === 0) {
+      return;
+    }
     setShowCard(false);
     setIsRevealing(true);
     setSelectedCard(null);
@@ -31,9 +35,13 @@ function RandomCard() {
       setIsRevealing(false);
     }, 1000);
 
-    if (0 < cards.length) {
-      const card = cards[Math.floor(Math.random() * cards.length)];
-      setSelectedCard(card);
+    const card = cards[Math.floor(Math.random() * cards.length)];
+    setSelectedCard(card);
+
+    if (Math.random() >= 0.5) {
+      setOrientation("Upright");
+    } else {
+      setOrientation("Reversed");
     }
   }
 
@@ -76,7 +84,7 @@ function RandomCard() {
           }
         >
           {showCard ? (
-            <TarotCardDisplay card />
+            <TarotCardDisplay card={selectedCard} orientation={orientation} />
           ) : isRevealing ? (
             <>
               <div className="revealing__icons">
@@ -94,8 +102,8 @@ function RandomCard() {
         <button
           className="random-card__button"
           type="button"
-          onClick={handlClick}
-          disabled={isRevealing}
+          onClick={handleClick}
+          disabled={isRevealing || cards.length === 0}
         >
           <Sparkles className="button__sparkles" strokeWidth={1.5} />
           Draw Card
