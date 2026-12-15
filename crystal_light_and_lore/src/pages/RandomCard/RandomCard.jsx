@@ -20,7 +20,7 @@ function RandomCard() {
   function handlClick() {
     setShowCard(false);
     setIsRevealing(true);
-    setSelectedCard();
+    setSelectedCard(null);
 
     const randomMessage =
       revealingMessages[Math.floor(Math.random() * revealingMessages.length)];
@@ -31,8 +31,10 @@ function RandomCard() {
       setIsRevealing(false);
     }, 1000);
 
-    const card = cards[Math.floor(Math.random() * cards.length)];
-    setSelectedCard(card);
+    if (0 < cards.length) {
+      const card = cards[Math.floor(Math.random() * cards.length)];
+      setSelectedCard(card);
+    }
   }
 
   useEffect(() => {
