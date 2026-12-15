@@ -20,6 +20,72 @@
   border-radius: 1rem 1rem 0 0;
   background: linear-gradient(90deg, #d3a48c, #86c3ce, #d3a48c);
 }
+.tarot__image,
+.tarot__image-reversed {
+  width: 6.5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  object-fit: contain;
+  filter: brightness(0.9);
+  filter: saturate(0.85);
+}
+
+.tarot__image-reversed {
+  transform: rotate(180deg);
+}
+
+.tarot__name {
+  font-family: "Cormorant Garamond", serif;
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #8c6f62;
+}
+
+.tarot__orientation {
+  font-family: "Jost", sans-serif;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 2;
+  color: #8c6f62;
+}
+
+.card__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 50px;
+  width: 100%;
+}
+.card__divider-line {
+  height: 1px;
+  flex: 1;
+}
+
+.card__divider-line-left {
+  background: linear-gradient(to right, transparent, #d3a48c);
+}
+
+.card__divider-line-right {
+  background: linear-gradient(to left, transparent, #d3a48c);
+}
+
+.card__sparkles {
+  color: #86c3ce;
+  width: 1rem;
+  height: 1rem;
+}
+
+.tarot__meaning {
+  font-family: "Jost", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.625;
+  padding-inline: 1rem;
+  color: #6b5247;
+}
 
 @keyframes card__reveal {
   from {
