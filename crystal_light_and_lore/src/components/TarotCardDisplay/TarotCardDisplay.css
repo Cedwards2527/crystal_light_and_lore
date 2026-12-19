@@ -50,13 +50,50 @@
   font-weight: 300;
   line-height: 2;
   color: #8c6f62;
+  margin-bottom: 1.5rem;
+}
+
+.top__keyword {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.5;
+  padding-inline: 1rem;
+  color: #4a7f84;
+}
+
+.keywords__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.bottom__keyword {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(211, 164, 140, 0.4);
+  border-radius: 9999px;
+  background-color: rgba(211, 164, 140, 0.2);
+  color: #b58a75;
+  font-family: "Jost", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1rem;
+  letter-spacing: 0.025em;
+}
+
+.bottom__keyword:nth-child(even) {
+  border-color: rgba(134, 195, 206, 0.4);
+  background-color: rgba(134, 195, 206, 0.2);
+  color: #4a7f84;
 }
 
 .card__divider {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 50px;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
   width: 100%;
 }
 .card__divider-line {
