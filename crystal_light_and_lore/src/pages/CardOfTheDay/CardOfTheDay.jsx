@@ -1,15 +1,41 @@
+import { useState, useEffect } from "react";
 import { Sun, Sparkles } from "lucide-react";
+import { getCard } from "../../data/tarotApi";
 import BackToHome from "../../components/BackToHome/BackToHome";
 import TarotCardDisplay from "../../components/TarotCardDisplay/TarotCardDisplay";
 import "./CardOfTheDay.css";
 
 function CardOfTheDay() {
+  const [showCard, setShowCard] = useState(false);
+  const [cards, setCards] = useState([]);
+  const [selectedCard, setSelectedCard] = useState(null);
+  const [orientation, setOrientation] = useState(null);
   const currentDate = new Date().toLocaleString("default", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
   });
+
+  useEffect(() => {
+    const fetchCards = async () => {
+      const cardDeck = await getCard();
+      const now = new Date();
+      if (now.getHours() < 6) {
+        now.setDate(now.getDate() - 1);
+      }
+      setCards(cardDeck);
+      const card = cardDeck[Math.floor(Math.random() * cardDeck.length)];
+      setSelectedCard(card);
+      if (Math.random() >= 0.5) {
+        setOrientation("Upright");
+      } else {
+        setOrientation("Reversed");
+      }
+    };
+    fetchCards();
+  }, []);
+
   return (
     <section className="daily__page">
       <BackToHome />
@@ -21,7 +47,11 @@ function CardOfTheDay() {
           "This is your divine message for today. Carry its wisdom with you
           throughout your journey."
         </p>
-        <TarotCardDisplay />
+        {selectedCard ? (
+          <TarotCardDisplay card={selectedCard} orientation={orientation} />
+        ) : (
+          <></>
+        )}
         <div className="daily__footer">
           <p className="footer__text">
             Meditate on this card's message. A new card will be revealed

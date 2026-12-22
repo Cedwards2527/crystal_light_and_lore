@@ -38,7 +38,7 @@ function RandomCard() {
     const card = cards[Math.floor(Math.random() * cards.length)];
     setSelectedCard(card);
 
-    if (Math.random() >= 0.25) {
+    if (Math.random() >= 0.5) {
       setOrientation("Upright");
     } else {
       setOrientation("Reversed");
