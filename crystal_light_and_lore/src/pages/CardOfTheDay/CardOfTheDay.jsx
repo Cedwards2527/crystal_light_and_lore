@@ -6,8 +6,6 @@ import TarotCardDisplay from "../../components/TarotCardDisplay/TarotCardDisplay
 import "./CardOfTheDay.css";
 
 function CardOfTheDay() {
-  const [showCard, setShowCard] = useState(false);
-  const [cards, setCards] = useState([]);
   const [selectedCard, setSelectedCard] = useState(null);
   const [orientation, setOrientation] = useState(null);
   const currentDate = new Date().toLocaleString("default", {
@@ -34,18 +32,23 @@ function CardOfTheDay() {
         if (parsedReading.readingDate === readingDate) {
           setSelectedCard(parsedReading.card);
           setOrientation(parsedReading.orientation);
+          return;
         }
       }
 
-      setCards(cardDeck);
       const card = cardDeck[Math.floor(Math.random() * cardDeck.length)];
       setSelectedCard(card);
 
+      let orientation;
+
       if (Math.random() >= 0.5) {
-        setOrientation("Upright");
+        orientation = "Upright";
       } else {
-        setOrientation("Reversed");
+        orientation = "Reversed";
       }
+      setOrientation(orientation);
+      const newReading = { card, orientation, readingDate };
+      localStorage.setItem("dailyTarotCard", JSON.stringify(newReading));
     };
     fetchCards();
   }, []);
