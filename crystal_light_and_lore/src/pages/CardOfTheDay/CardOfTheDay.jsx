@@ -21,12 +21,26 @@ function CardOfTheDay() {
     const fetchCards = async () => {
       const cardDeck = await getCard();
       const now = new Date();
+
       if (now.getHours() < 6) {
         now.setDate(now.getDate() - 1);
       }
+
+      const readingDate = now.toLocaleDateString();
+      const savedReading = localStorage.getItem("dailyTarotCard");
+
+      if (savedReading) {
+        const parsedReading = JSON.parse(savedReading);
+        if (parsedReading.readingDate === readingDate) {
+          setSelectedCard(parsedReading.card);
+          setOrientation(parsedReading.orientation);
+        }
+      }
+
       setCards(cardDeck);
       const card = cardDeck[Math.floor(Math.random() * cardDeck.length)];
       setSelectedCard(card);
+
       if (Math.random() >= 0.5) {
         setOrientation("Upright");
       } else {
