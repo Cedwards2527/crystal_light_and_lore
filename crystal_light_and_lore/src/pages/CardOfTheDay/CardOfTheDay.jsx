@@ -16,8 +16,8 @@ function getReadingDate() {
 function CardOfTheDay() {
   const [selectedCard, setSelectedCard] = useState(null);
   const [orientation, setOrientation] = useState(null);
-
-  const currentDate = getReadingDate().toLocaleDateString({
+  const [error, setError] = useState(null);
+  const currentDate = getReadingDate().toLocaleDateString(undefined, {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -26,33 +26,40 @@ function CardOfTheDay() {
 
   useEffect(() => {
     const fetchCards = async () => {
-      const cardDeck = await getCard();
+      try {
+        const cardDeck = await getCard();
 
-      const readingDate = getReadingDate().toLocaleDateString();
-      const savedReading = localStorage.getItem("dailyTarotCard");
+        const readingDate = getReadingDate().toLocaleDateString();
+        const savedReading = localStorage.getItem("dailyTarotCard");
 
-      if (savedReading) {
-        const parsedReading = JSON.parse(savedReading);
-        if (parsedReading.readingDate === readingDate) {
-          setSelectedCard(parsedReading.card);
-          setOrientation(parsedReading.orientation);
-          return;
+        if (savedReading) {
+          const parsedReading = JSON.parse(savedReading);
+          if (parsedReading.readingDate === readingDate) {
+            setSelectedCard(parsedReading.card);
+            setOrientation(parsedReading.orientation);
+            return;
+          }
         }
+
+        const card = cardDeck[Math.floor(Math.random() * cardDeck.length)];
+        setSelectedCard(card);
+
+        let orientation;
+
+        if (Math.random() >= 0.5) {
+          orientation = "Upright";
+        } else {
+          orientation = "Reversed";
+        }
+        setOrientation(orientation);
+        const newReading = { card, orientation, readingDate };
+        localStorage.setItem("dailyTarotCard", JSON.stringify(newReading));
+      } catch (error) {
+        console.error(error);
+        setError(
+          "We couldn't load your daily tarot card. Please try again later."
+        );
       }
-
-      const card = cardDeck[Math.floor(Math.random() * cardDeck.length)];
-      setSelectedCard(card);
-
-      let orientation;
-
-      if (Math.random() >= 0.5) {
-        orientation = "Upright";
-      } else {
-        orientation = "Reversed";
-      }
-      setOrientation(orientation);
-      const newReading = { card, orientation, readingDate };
-      localStorage.setItem("dailyTarotCard", JSON.stringify(newReading));
     };
     fetchCards();
   }, []);
@@ -68,6 +75,9 @@ function CardOfTheDay() {
           "This is your divine message for today. Carry its wisdom with you
           throughout your journey."
         </p>
+
+        {error && <p>{error}</p>}
+
         {selectedCard ? (
           <TarotCardDisplay card={selectedCard} orientation={orientation} />
         ) : (
