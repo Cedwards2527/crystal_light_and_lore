@@ -29,6 +29,10 @@ function CardOfTheDay() {
       try {
         const cardDeck = await getCard();
 
+        if (cardDeck.length === 0) {
+          throw new Error("No tarot cards were returned by the API");
+        }
+
         const readingDate = getReadingDate().toLocaleDateString();
         const savedReading = localStorage.getItem("dailyTarotCard");
 
