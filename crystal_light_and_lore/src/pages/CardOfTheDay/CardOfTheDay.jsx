@@ -5,10 +5,19 @@ import BackToHome from "../../components/BackToHome/BackToHome";
 import TarotCardDisplay from "../../components/TarotCardDisplay/TarotCardDisplay";
 import "./CardOfTheDay.css";
 
+function getReadingDate() {
+  const now = new Date();
+  if (now.getHours() < 3) {
+    now.setDate(now.getDate() - 1);
+  }
+  return now;
+}
+
 function CardOfTheDay() {
   const [selectedCard, setSelectedCard] = useState(null);
   const [orientation, setOrientation] = useState(null);
-  const currentDate = new Date().toLocaleString("default", {
+
+  const currentDate = getReadingDate().toLocaleDateString({
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -18,13 +27,8 @@ function CardOfTheDay() {
   useEffect(() => {
     const fetchCards = async () => {
       const cardDeck = await getCard();
-      const now = new Date();
 
-      if (now.getHours() < 6) {
-        now.setDate(now.getDate() - 1);
-      }
-
-      const readingDate = now.toLocaleDateString();
+      const readingDate = getReadingDate().toLocaleDateString();
       const savedReading = localStorage.getItem("dailyTarotCard");
 
       if (savedReading) {
