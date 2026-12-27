@@ -3,6 +3,7 @@ import { Sun, Sparkles } from "lucide-react";
 import { getCard } from "../../data/tarotApi";
 import BackToHome from "../../components/BackToHome/BackToHome";
 import TarotCardDisplay from "../../components/TarotCardDisplay/TarotCardDisplay";
+import ErrorMessage from "../../components/ErrorMessage/ErrorMessage";
 import "./CardOfTheDay.css";
 
 function getReadingDate() {
@@ -80,7 +81,7 @@ function CardOfTheDay() {
           throughout your journey."
         </p>
 
-        {error && <p>{error}</p>}
+        {error && <ErrorMessage message={error} />}
 
         {selectedCard ? (
           <TarotCardDisplay card={selectedCard} orientation={orientation} />
