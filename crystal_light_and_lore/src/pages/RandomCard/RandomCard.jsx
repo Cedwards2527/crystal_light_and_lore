@@ -3,6 +3,7 @@ import { Sparkles, Heart } from "lucide-react";
 import { revealingMessages } from "../../components/RevealingMessage/RevealingMessage.jsx";
 import { getCard } from "../../data/tarotApi.js";
 import TarotCardDisplay from "../../components/TarotCardDisplay/TarotCardDisplay";
+import ErrorMessage from "../../components/ErrorMessage/ErrorMessage.jsx";
 import BackToHome from "../../components/BackToHome/BackToHome";
 import "./RandomCard.css";
 
@@ -17,6 +18,7 @@ function RandomCard() {
   const [cards, setCards] = useState([]);
   const [selectedCard, setSelectedCard] = useState(null);
   const [orientation, setOrientation] = useState(null);
+  const [error, setError] = useState(null);
 
   function handleClick() {
     if (cards.length === 0) {
@@ -47,8 +49,19 @@ function RandomCard() {
 
   useEffect(() => {
     const fetchCards = async () => {
-      const cardDeck = await getCard();
-      setCards(cardDeck);
+      try {
+        const cardDeck = await getCard();
+
+        if (cardDeck.length === 0) {
+          throw new Error("No tarot cards were returned by the API");
+        }
+        setCards(cardDeck);
+      } catch (err) {
+        console.error(err);
+        setError(
+          "We couldn't load your random tarot card. Please try again later."
+        );
+      }
     };
     fetchCards();
   }, []);
@@ -98,6 +111,7 @@ function RandomCard() {
             <Sparkles className="container__sparkle" strokeWidth={1} />
           )}
         </div>
+        {error && <ErrorMessage message={error} />}
 
         <button
           className="random-card__button"

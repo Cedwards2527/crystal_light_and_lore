@@ -59,8 +59,8 @@ function CardOfTheDay() {
         setOrientation(orientation);
         const newReading = { card, orientation, readingDate };
         localStorage.setItem("dailyTarotCard", JSON.stringify(newReading));
-      } catch (error) {
-        console.error(error);
+      } catch (err) {
+        console.error(err);
         setError(
           "We couldn't load your daily tarot card. Please try again later."
         );
