@@ -2,7 +2,7 @@ import { Sparkles, Leaf, Caravan, Heart } from "lucide-react";
 import aboutImage from "../../assets/about-image.jpg";
 import "./Home.css";
 
-function Home() {
+function Home({ onBookAppointment }) {
   return (
     <section className="home__page">
       <div className="home__subtitle-row">
@@ -108,7 +108,11 @@ function Home() {
           {" "}
           Ready to connect? I would be honored to read for you.
         </p>
-        <button className="about__appointment-button" type="button">
+        <button
+          className="about__appointment-button"
+          type="button"
+          onClick={onBookAppointment}
+        >
           Book an Appointment
         </button>
       </div>

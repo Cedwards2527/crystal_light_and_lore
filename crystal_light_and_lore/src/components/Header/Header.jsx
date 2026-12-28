@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import headerImage from "../../assets/header-image.jpg";
 import "./Header.css";
 
-function Header() {
+function Header({ onBookAppointment }) {
   return (
     <section className="header__page">
       <header
@@ -18,7 +18,11 @@ function Header() {
             <Sparkles className="header__sparkles" />
           </div>
           <h1 className="header__title">Crystal's Light & Lore</h1>
-          <button className="appointment__button" type="button">
+          <button
+            className="appointment__button"
+            type="button"
+            onClick={onBookAppointment}
+          >
             <CalendarHeart className="calendar__heart" strokeWidth={1.5} /> Book
             an Appointment
           </button>
