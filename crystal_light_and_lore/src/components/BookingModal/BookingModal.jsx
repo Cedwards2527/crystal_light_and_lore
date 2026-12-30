@@ -7,6 +7,8 @@ const readingOptions = [
     title: "30 minute reading",
     price: "$35",
     description: "A focused reading to explore a question or situation.",
+    background: "linear-gradient(135deg, #fdf9f6 0%, #efe6dc 100%)",
+    borderColor: "rgba(211, 164, 140, 0.35)",
   },
 
   {
@@ -14,6 +16,8 @@ const readingOptions = [
     title: "60 minute reading",
     price: "$65",
     description: "More time to explore questions, themes, and guidance",
+    background: "linear-gradient(135deg, #f0f9fa 0%, #e0f2f5 100%)",
+    borderColor: "rgba(134, 195, 206, 0.4)",
   },
 
   {
@@ -22,6 +26,8 @@ const readingOptions = [
     price: "$25",
     description:
       "Not up for chatting? Send Crystal three questions, and she'll provide a personal reading with answers delivered to your email.",
+    background: "linear-gradient(135deg, #f5f8f1 0%, #e3eadb 100%)",
+    borderColor: "rgba(142, 160, 125, 0.4)",
   },
 ];
 
@@ -43,7 +49,15 @@ function BookingModal({ isOpen, onClose }) {
         </p>
         <div className="reading-options">
           {readingOptions.map((option) => (
-            <div className="reading-option" key={option.id}>
+            <button
+              className="reading-option"
+              type="button"
+              key={option.id}
+              style={{
+                background: option.background,
+                borderColor: option.borderColor,
+              }}
+            >
               {option.id === "reading-email" ? (
                 <Mail className="mail" strokeWidth={1} />
               ) : (
@@ -52,7 +66,7 @@ function BookingModal({ isOpen, onClose }) {
               <h3 className="option__title">{option.title}</h3>
               <p className="reading__price">{option.price}</p>
               <p className="reading__description">{option.description}</p>
-            </div>
+            </button>
           ))}
         </div>
       </div>
