@@ -6,10 +6,11 @@ import Footer from "./components/Footer/Footer";
 import CardOfTheDay from "./pages/CardOfTheDay/CardOfTheDay";
 import RandomCard from "./pages/RandomCard/RandomCard";
 import Home from "./pages/Home/Home";
+import BookingModal from "./components/BookingModal/BookingModal";
 import "./App.css";
 
 function App() {
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [isBookingOpen, setIsBookingOpen] = useState(true);
 
   function handleOpenBooking() {
     setIsBookingOpen(true);
@@ -34,6 +35,9 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <BookingModal isOpen={isBookingOpen} onClose={handleCloseBooking}>
+        {" "}
+      </BookingModal>
     </div>
   );
 }

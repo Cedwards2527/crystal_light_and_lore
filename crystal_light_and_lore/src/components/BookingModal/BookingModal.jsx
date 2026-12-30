@@ -1,4 +1,5 @@
 import { X, Clock, Mail } from "lucide-react";
+import "./BookingModal.css";
 
 const readingOptions = [
   {
@@ -30,10 +31,10 @@ function BookingModal({ isOpen, onClose }) {
   }
 
   return (
-    <div className="booking-modal__overlay">
+    <div className=" modal modal__isOpened">
       <div className="booking__modal">
         <button className="close__button" type="button" onClick={onClose}>
-          <X />
+          <X className="close__button" strokeWidth={1} />
         </button>
         <h2 className="booking-modal__title">Book a Reading</h2>
         <p className="booking-modal__intro">
@@ -43,6 +44,11 @@ function BookingModal({ isOpen, onClose }) {
         <div className="reading-options">
           {readingOptions.map((option) => (
             <div className="reading-option" key={option.id}>
+              {option.id === "reading-email" ? (
+                <Mail className="mail" strokeWidth={1} />
+              ) : (
+                <Clock className="clock" strokeWidth={1} />
+              )}
               <h3 className="option__title">{option.title}</h3>
               <p className="reading__price">{option.price}</p>
               <p className="reading__description">{option.description}</p>
