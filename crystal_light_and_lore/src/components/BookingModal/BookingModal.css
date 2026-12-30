@@ -18,8 +18,22 @@
 .modal__isOpened {
   opacity: 1;
   visibility: visible;
+  z-index: 2;
 }
 
 .booking__modal {
   position: relative;
+  max-width: 50rem;
+  border-radius: 1.5rem;
+  margin-inline: 1rem;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(160deg, #fdf9f6 0%, #efe6dc 60%, #e8f4f6 100%);
+  border: 1px solid rgba(211, 164, 140, 0.35);
+}
+
+.close__button {
+  background-color: transparent;
+  color: #8c6f62;
+  border: none;
 }
