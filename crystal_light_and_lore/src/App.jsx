@@ -10,7 +10,7 @@ import BookingModal from "./components/BookingModal/BookingModal";
 import "./App.css";
 
 function App() {
-  const [isBookingOpen, setIsBookingOpen] = useState(true);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
 
   function handleOpenBooking() {
     setIsBookingOpen(true);
